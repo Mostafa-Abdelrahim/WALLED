@@ -1,0 +1,310 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="WALLED">
+
+    <!-- ========================================== -->
+    <!--                  MATERIALS                 -->
+    <!-- ========================================== -->
+    <material name="brown"><color rgba="0.74 0.42 0.28 1.0"/></material>
+    <material name="yellow"><color rgba="1 1 0 1.0"/></material>
+    <material name="black"><color rgba="0 0 0 1.0"/></material>
+    <material name="grey"><color rgba="0.5 0.5 0.5 1.0"/></material>
+
+    <!-- ========================================== -->
+    <!--            INERTIA XACRO MACROS            -->
+    <!-- ========================================== -->
+    <xacro:macro name="cylinder_inertia" params="m r h">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="${m}"/>
+            <inertia ixx="${(m/12) * (3*r*r + h*h)}" ixy="0.0" ixz="0.0" 
+                     iyy="${(m/12) * (3*r*r + h*h)}" iyz="0.0" 
+                     izz="${(m/2) * (r*r)}"/>
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="sphere_inertia" params="m r">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="${m}"/>
+            <inertia ixx="${(2/5) * m * (r*r)}" ixy="0.0" ixz="0.0" 
+                     iyy="${(2/5) * m * (r*r)}" iyz="0.0" 
+                     izz="${(2/5) * m * (r*r)}"/>
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="dummy_inertia" params="m">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="${m}"/>
+            <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+        </inertial>
+    </xacro:macro>
+
+    <!-- ========================================== -->
+    <!--                 ROBOT CORE                 -->
+    <!-- ========================================== -->
+    <link name="base_footprint"/>
+    <joint name="base_footprint_joint" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0.03" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <geometry><cylinder radius="0.125" length="0.1"/></geometry>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <material name="brown"/>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.125" length="0.1"/></geometry>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+        </collision>
+        <xacro:cylinder_inertia m="3.0" r="0.125" h="0.1"/>
+    </link>
+
+    <!-- ========================================== -->
+    <!--                   WHEELS                   -->
+    <!-- ========================================== -->
+    <link name="right_wheel_link">
+        <visual>
+            <geometry><cylinder radius="0.03" length="0.025"/></geometry>
+            <origin xyz="0 0 0" rpy="0 1.57 0"/>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.03" length="0.025"/></geometry>
+            <origin xyz="0 0 0" rpy="0 1.57 0"/>
+        </collision>
+        <xacro:cylinder_inertia m="0.2" r="0.03" h="0.025"/>
+    </link>
+    <joint name="base_right_wheel_link_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="right_wheel_link"/>
+        <origin xyz="0.125 0 0" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+
+    <link name="left_wheel_link">
+        <visual>
+            <geometry><cylinder radius="0.03" length="0.025"/></geometry>
+            <origin xyz="0 0 0" rpy="0 1.57 0"/>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.03" length="0.025"/></geometry>
+            <origin xyz="0 0 0" rpy="0 1.57 0"/>
+        </collision>
+        <xacro:cylinder_inertia m="0.2" r="0.03" h="0.025"/>
+    </link>
+    <joint name="base_left_wheel_link_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="left_wheel_link"/>
+        <origin xyz="-0.125 0 0" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+
+    <link name="front_caster_wheel">
+        <visual>
+            <geometry><sphere radius="0.025" /></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <geometry><sphere radius="0.025" /></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </collision>
+        <xacro:sphere_inertia m="0.1" r="0.025"/>
+    </link>
+    <joint name="base_front_caster_wheel_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="front_caster_wheel"/>
+        <origin xyz="0 0.1 -0.0125" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+
+    <link name="back_caster_wheel">
+        <visual>
+            <geometry><sphere radius="0.025" /></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <geometry><sphere radius="0.025" /></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </collision>
+        <xacro:sphere_inertia m="0.1" r="0.025"/>
+    </link>
+    <joint name="base_back_caster_wheel_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="back_caster_wheel"/>
+        <origin xyz="0 -0.1 -0.0125" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+    </joint>
+
+    <!-- ========================================== -->
+    <!--                  BODY & EYES               -->
+    <!-- ========================================== -->
+    <link name="torso_link">
+        <visual>
+            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="yellow"/> 
+        </visual>
+        <collision>
+            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </collision>
+        <xacro:dummy_inertia m="0.5"/>
+    </link>
+    <joint name="base_to_torso_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="torso_link"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </joint>
+
+    <link name="turnable_link">
+        <visual>
+            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <material name="black"/> 
+        </visual>
+        <collision>
+            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </collision>
+        <xacro:dummy_inertia m="0.2"/>
+    </link>
+    <joint name="base_to_turnable_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="turnable_link"/>
+        <origin xyz="0 0 0.1" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+    </joint>
+
+    <link name="right_eye_link">
+        <visual>
+            <geometry><cylinder radius="0.01" length="0.01"/></geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.01" length="0.01"/></geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+        </collision>
+        <xacro:cylinder_inertia m="0.05" r="0.01" h="0.01"/>
+    </link>
+    <joint name="torso_right_eye_joint" type="fixed">
+        <parent link="torso_link"/>
+        <child link="right_eye_link"/>
+        <origin xyz="0.01 -0.06 0.28" rpy="0 0 0"/>
+    </joint>
+
+    <link name="left_eye_link">
+        <visual>
+            <geometry><cylinder radius="0.01" length="0.01"/></geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><cylinder radius="0.01" length="0.01"/></geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0"/>
+        </collision>
+        <xacro:cylinder_inertia m="0.05" r="0.01" h="0.01"/>
+    </link>
+    <joint name="torso_left_eye_joint" type="fixed">
+        <parent link="torso_link"/>
+        <child link="left_eye_link"/>
+        <origin xyz="-0.01 -0.06 0.28" rpy="0 0 0"/>
+    </joint>
+
+    <!-- ========================================== -->
+    <!--                  ROBOT ARMS                -->
+    <!-- ========================================== -->
+    <xacro:include filename="/home/mos24/ros2_ws/src/WALLED/urdf/right_arm.urdf" />
+    <xacro:include filename="/home/mos24/ros2_ws/src/WALLED/urdf/left_arm.urdf" />
+
+    <joint name="torso_to_right_arm" type="fixed">
+        <parent link="torso_link"/>
+        <child link="right_arm_base"/>
+        <origin xyz="-0.15 0 0.1" rpy="1.57 0 -1.57"/> 
+    </joint>
+    <joint name="torso_to_left_arm" type="fixed">
+        <parent link="torso_link"/>
+        <child link="left_arm_base"/>
+        <origin xyz="0.15 0 0.1" rpy="-1.57 0 -1.57"/> 
+    </joint>
+
+    <!-- ========================================== -->
+    <!--     GAZEBO SENSORS, PLUGINS & COLORS       -->
+    <!-- ========================================== -->
+    
+    <!-- Gazebo Materials -->
+    <gazebo reference="base_link"><material>Gazebo/Orange</material></gazebo>
+    <gazebo reference="torso_link"><material>Gazebo/Yellow</material></gazebo>
+    <gazebo reference="right_wheel_link"><material>Gazebo/Black</material></gazebo>
+    <gazebo reference="left_wheel_link"><material>Gazebo/Black</material></gazebo>
+    <gazebo reference="turnable_link"><material>Gazebo/Black</material></gazebo>
+    <gazebo reference="right_eye_link"><material>Gazebo/Black</material></gazebo>
+    
+    <!-- Frictionless Casters -->
+    <gazebo reference="front_caster_wheel">
+        <material>Gazebo/Grey</material>
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+    </gazebo>
+    <gazebo reference="back_caster_wheel">
+        <material>Gazebo/Grey</material>
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+    </gazebo>
+
+    <!-- AI CAMERA SENSOR IN LEFT EYE -->
+    <gazebo reference="left_eye_link">
+        <material>Gazebo/Black</material>
+        <sensor name="camera" type="camera">
+            <pose>0 0 0 0 0 1.57</pose>
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <update_rate>30</update_rate>
+            <camera>
+                <horizontal_fov>1.089</horizontal_fov>
+                <image>
+                    <format>R8G8B8</format>
+                    <width>640</width>
+                    <height>480</height>
+                </image>
+                <clip>
+                    <near>0.05</near>
+                    <far>8.0</far>
+                </clip>
+            </camera>
+            <topic>camera/image_raw</topic>
+            <frame_id>left_eye_link</frame_id>
+        </sensor>
+    </gazebo>
+
+    <!-- DIFFERENTIAL DRIVE PLUGIN -->
+    <gazebo>
+        <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+            <left_joint>base_left_wheel_link_joint</left_joint>
+            <right_joint>base_right_wheel_link_joint</right_joint>
+            <wheel_separation>0.25</wheel_separation>
+            <wheel_radius>0.03</wheel_radius>
+            <topic>cmd_vel</topic>
+            <odom_topic>odom</odom_topic>
+            <frame_id>odom</frame_id>
+            <child_frame_id>base_footprint</child_frame_id>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>/home/mos24/ros2_ws/src/WALLED/config/controllers.yaml</parameters>
+            <ros>
+            <parameter name="use_sim_time" value="true"/>
+            </ros>
+        </plugin>
+        </gazebo>
+
+</robot>

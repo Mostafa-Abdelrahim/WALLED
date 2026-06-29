@@ -1,0 +1,16 @@
+# Python Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+install/
+log/
+
+# Dynamically Generated URDFs
+urdf/*_compiled.urdf
+
+# OS / Editor Files
+.vscode/
+.DS_Store
+*Zone.Identifier*

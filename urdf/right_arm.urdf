@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="right_arm">
+
+  <link name="right_arm_base">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_arm_base.STL" /></geometry>
+      <material name="brown"><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_arm_base.STL" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.1"/>
+  </link>
+
+  <joint name="right_joint_1" type="revolute">
+    <origin xyz="0 0 0.05" rpy="0 0 0" />
+    <parent link="right_arm_base" />
+    <child link="right_link_1" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="1" lower="-0.7854" upper="0.7854"/>
+  </joint>
+
+  <link name="right_link_1">
+    <visual>
+      <origin xyz="0 -0.04 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_1.STL" /></geometry>
+      <material name="brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.04 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_1.STL" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.1"/>
+  </link>
+
+  <joint name="right_joint_2" type="revolute">
+    <origin xyz="0 -0.005 0.037" rpy="1.578 0 0" />
+    <parent link="right_link_1" />
+    <child link="right_link_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="1" lower="-0.80" upper="0.35"/>
+  </joint>
+
+  <link name="right_link_2">
+    <visual>
+      <origin xyz="0 0 0.0075" rpy="3.14159 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_2.STL" /></geometry>
+      <material name="brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0075" rpy="3.14159 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_2.STL" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.1"/>
+  </link>
+
+  <joint name="right_joint2v" type="fixed">
+    <origin xyz="-0.021 0.135 -0.0105" rpy="1.570796325 0 0" />
+    <parent link="right_link_2"/>
+    <child link="right_link_2v"/>
+  </joint>
+
+  <link name="right_link_2v">
+    <visual>
+      <geometry><cylinder length="0.001" radius="0.0001"/></geometry>
+      <material name="brown"/>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.0001" radius="0.0001"/></geometry>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+    </collision>
+    <xacro:dummy_inertia m="0.01"/>
+  </link>
+
+  <joint name="right_joint_3" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="right_link_2v" />
+    <child link="right_link_3" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="1" lower="-0.77" upper="0.45"/>
+  </joint>
+
+   <link name="right_link_3">
+    <visual>
+      <origin xyz="0 0.0335 0.002" rpy="1.570796325 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_3.STL" /></geometry>
+      <material name="brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0335 0.002" rpy="1.570796325 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_3.STL" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.1"/>
+  </link>
+
+  <joint name="right_joint_4" type="revolute">
+    <origin xyz="0.1459 0.0185 0.0203" rpy="0 1.570796325 3.14159" />
+    <parent link="right_link_3" />
+    <child link="right_link_4" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="1" lower="-3.14159" upper="3.14159"/>
+  </joint>
+
+  <link name="right_link_4">
+    <visual>
+      <origin xyz="-0.006 0 -0.0394" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
+      <material name="brown"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.006 0 -0.0394" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.05"/>
+  </link>
+
+  <joint name="right_joint_5" type="fixed">
+    <origin xyz="-0.0095 0.001 -0.033" rpy="-0 1.570796325 0" />
+    <parent link="right_link_4" />
+    <child link="right_claw_base" />
+    <axis xyz="1 0 0" />
+  </joint>
+
+  <link name="right_claw_base">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
+      <material name="brown"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.05"/>
+  </link>
+
+  <joint name="right_joint_6" type="revolute">
+    <origin xyz="0.0196 0.021 -0.004" rpy="0 0 0" />
+    <parent link="right_claw_base"/>
+    <child link="right_claw_l"/>
+    <axis xyz="0 0 1" />
+    <limit effort="10" lower="0" upper="0.65" velocity="1.0" />
+  </joint>
+
+  <joint name="right_joint_7" type="fixed">
+    <origin xyz="0.0196 0.0040 -0.004" rpy="0 0 0" />
+    <parent link="right_claw_base"/>
+    <child link="right_claw_r"/>
+  </joint>
+
+  <link name="right_claw_l">
+    <visual>
+      <origin xyz="0.0505 0.000 0" rpy="0 0 2.9" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0505 0.000 0" rpy="0 0 2.9" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.02"/>
+  </link>
+
+  <link name="right_claw_r">
+    <visual>
+      <origin xyz="0.0488 0.0102 0" rpy="0 0 3.14159" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.0488 0.0102 0" rpy="0 0 3.14159" />
+      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/right_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
+    </collision>
+    <xacro:dummy_inertia m="0.02"/>
+  </link>
+
+  <ros2_control name="RightArmHardware" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="right_joint_1">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <param name="p">100.0</param><param name="d">2.0</param>
+    </joint>
+    <joint name="right_joint_2">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <param name="p">100.0</param><param name="d">2.0</param>
+    </joint>
+    <joint name="right_joint_3">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <param name="p">100.0</param><param name="d">2.0</param>
+    </joint>
+    <joint name="right_joint_4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <param name="p">100.0</param><param name="d">2.0</param>
+    </joint>
+    <joint name="right_joint_6">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <param name="p">100.0</param><param name="d">2.0</param>
+    </joint>
+  </ros2_control>
+
+  <gazebo reference="right_arm_base"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_link_1"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_link_2"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_link_3"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_link_4"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_claw_base"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_claw_l"><material>Gazebo/Orange</material></gazebo>
+  <gazebo reference="right_claw_r"><material>Gazebo/Orange</material></gazebo>
+
+</robot>
