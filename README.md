@@ -2,6 +2,8 @@
 
 A fully integrated ROS 2 simulation for the **WALLED** robot. This package provides a physics-accurate Gazebo Harmonic simulation featuring a differential drive base, dual 4-DOF robotic arms (EEZYbotARM mk2), and a first-person camera sensor for AI and Navigation testing.
 
+![WALLED](imgs/Screenshot%202026-06-29%20193432.png)
+
 ## **🛠️ System Requirements**
 
 This package is built for the modern ROS 2 stack. Your system must have:
