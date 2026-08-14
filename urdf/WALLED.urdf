@@ -147,12 +147,12 @@
     <!-- ========================================== -->
     <link name="torso_link">
         <visual>
-            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
+            <geometry><mesh filename="package://WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <material name="yellow"/> 
         </visual>
         <collision>
-            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
+            <geometry><mesh filename="package://WALLED/meshes/torso.stl" scale="0.001 0.001 0.001"/></geometry>
             <origin xyz="0 0 0" rpy="0 0 0"/>
         </collision>
         <xacro:dummy_inertia m="0.5"/>
@@ -165,12 +165,12 @@
 
     <link name="turnable_link">
         <visual>
-            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
+            <geometry><mesh filename="package://WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <material name="black"/> 
         </visual>
         <collision>
-            <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
+            <geometry><mesh filename="package://WALLED/meshes/turnable.stl" scale="0.001 0.001 0.001"/></geometry>
             <origin xyz="0 0 0" rpy="0 0 0"/>
         </collision>
         <xacro:dummy_inertia m="0.2"/>
@@ -221,8 +221,8 @@
     <!-- ========================================== -->
     <!--                  ROBOT ARMS                -->
     <!-- ========================================== -->
-    <xacro:include filename="/home/mos24/ros2_ws/src/WALLED/urdf/right_arm.urdf" />
-    <xacro:include filename="/home/mos24/ros2_ws/src/WALLED/urdf/left_arm.urdf" />
+    <xacro:include filename="$(find WALLED)/urdf/right_arm.urdf" />
+    <xacro:include filename="$(find WALLED)/urdf/left_arm.urdf" />
 
     <joint name="torso_to_right_arm" type="fixed">
         <parent link="torso_link"/>
@@ -300,11 +300,11 @@
 
     <gazebo>
         <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-            <parameters>/home/mos24/ros2_ws/src/WALLED/config/controllers.yaml</parameters>
+            <parameters>$(find WALLED)/config/controllers.yaml</parameters>
             <ros>
             <parameter name="use_sim_time" value="true"/>
             </ros>
         </plugin>
-        </gazebo>
+    </gazebo>
 
 </robot>

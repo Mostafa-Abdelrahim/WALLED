@@ -1,0 +1,428 @@
+{
+  "robot_name": "left_arm",
+  "meta": {
+    "generated_at": "2026-08-14T09:39:16.375949+00:00",
+    "source_directory": "/home/zee/WALLED/urdf/left_arm.urdf"
+  },
+  "kinematic_tree": {
+    "base_frame": "left_arm_base",
+    "joints": [
+      {
+        "name": "left_joint_1",
+        "type": "revolute",
+        "parent": "left_arm_base",
+        "child": "left_link_1",
+        "origin": {
+          "xyz": [
+            0.0,
+            0.0,
+            0.05
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits": {
+          "lower": -0.7854,
+          "upper": 0.7854,
+          "velocity": 1.0,
+          "effort": 10.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_2",
+        "type": "revolute",
+        "parent": "left_link_1",
+        "child": "left_link_2",
+        "origin": {
+          "xyz": [
+            0.0,
+            -0.005,
+            0.037
+          ],
+          "rpy": [
+            1.578,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits": {
+          "lower": -0.8,
+          "upper": 0.35,
+          "velocity": 1.0,
+          "effort": 10.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint2v",
+        "type": "fixed",
+        "parent": "left_link_2",
+        "child": "left_link_2v",
+        "origin": {
+          "xyz": [
+            -0.021,
+            0.135,
+            -0.0105
+          ],
+          "rpy": [
+            1.570796325,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "limits": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "velocity": 0.0,
+          "effort": 0.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_3",
+        "type": "revolute",
+        "parent": "left_link_2v",
+        "child": "left_link_3",
+        "origin": {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "limits": {
+          "lower": -0.77,
+          "upper": 0.45,
+          "velocity": 1.0,
+          "effort": 10.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_4",
+        "type": "revolute",
+        "parent": "left_link_3",
+        "child": "left_link_4",
+        "origin": {
+          "xyz": [
+            0.1459,
+            0.0185,
+            0.0203
+          ],
+          "rpy": [
+            0.0,
+            1.570796325,
+            3.14159
+          ]
+        },
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "limits": {
+          "lower": -3.14159,
+          "upper": 3.14159,
+          "velocity": 1.0,
+          "effort": 10.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_5",
+        "type": "fixed",
+        "parent": "left_link_4",
+        "child": "left_claw_base",
+        "origin": {
+          "xyz": [
+            -0.0095,
+            0.001,
+            -0.033
+          ],
+          "rpy": [
+            -0.0,
+            1.570796325,
+            0.0
+          ]
+        },
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "limits": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "velocity": 0.0,
+          "effort": 0.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_6",
+        "type": "revolute",
+        "parent": "left_claw_base",
+        "child": "left_claw_l",
+        "origin": {
+          "xyz": [
+            0.0196,
+            0.021,
+            -0.004
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "limits": {
+          "lower": 0.0,
+          "upper": 0.65,
+          "velocity": 1.0,
+          "effort": 10.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      },
+      {
+        "name": "left_joint_7",
+        "type": "fixed",
+        "parent": "left_claw_base",
+        "child": "left_claw_r",
+        "origin": {
+          "xyz": [
+            0.0196,
+            0.004,
+            -0.004
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "limits": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "velocity": 0.0,
+          "effort": 0.0
+        },
+        "inertial": {
+          "mass": 0.0,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "inertia": {
+            "ixx": 0.0,
+            "ixy": 0.0,
+            "ixz": 0.0,
+            "iyy": 0.0,
+            "iyz": 0.0,
+            "izz": 0.0
+          }
+        }
+      }
+    ]
+  }
+}

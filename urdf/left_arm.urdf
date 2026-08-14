@@ -4,12 +4,12 @@
   <link name="left_arm_base">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_arm_base.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_arm_base.STL" /></geometry>
       <material name="brown"><color rgba="1 0 0 1" /></material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_arm_base.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_arm_base.STL" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.1"/>
   </link>
@@ -25,12 +25,12 @@
   <link name="left_link_1">
     <visual>
       <origin xyz="0 -0.04 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_1.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_1.STL" /></geometry>
       <material name="brown"/>
     </visual>
     <collision>
       <origin xyz="0 -0.04 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_1.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_1.STL" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.1"/>
   </link>
@@ -46,12 +46,12 @@
   <link name="left_link_2">
     <visual>
       <origin xyz="0 0 0.0075" rpy="3.14159 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_2.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_2.STL" /></geometry>
       <material name="brown"/>
     </visual>
     <collision>
       <origin xyz="0 0 0.0075" rpy="3.14159 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_2.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_2.STL" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.1"/>
   </link>
@@ -86,12 +86,12 @@
    <link name="left_link_3">
     <visual>
       <origin xyz="0 0.0335 0.002" rpy="1.570796325 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_3.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_3.STL" /></geometry>
       <material name="brown"/>
     </visual>
     <collision>
       <origin xyz="0 0.0335 0.002" rpy="1.570796325 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_3.STL" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_3.STL" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.1"/>
   </link>
@@ -107,12 +107,12 @@
   <link name="left_link_4">
     <visual>
       <origin xyz="-0.006 0 -0.0394" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
       <material name="brown"/>
     </visual>
     <collision>
       <origin xyz="-0.006 0 -0.0394" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_4.STL" scale="0.001 0.001 0.001" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.05"/>
   </link>
@@ -127,12 +127,12 @@
   <link name="left_claw_base">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
       <material name="brown"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_link_5.STL" scale="0.001 0.001 0.001" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.05"/>
   </link>
@@ -154,11 +154,11 @@
   <link name="left_claw_l">
     <visual>
       <origin xyz="0.0505 0.000 0" rpy="0 0 2.9" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
     </visual>
     <collision>
       <origin xyz="0.0505 0.000 0" rpy="0 0 2.9" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_claw_l.STL" scale="0.001 0.001 0.001" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.02"/>
   </link>
@@ -166,11 +166,11 @@
   <link name="left_claw_r">
     <visual>
       <origin xyz="0.0488 0.0102 0" rpy="0 0 3.14159" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
     </visual>
     <collision>
       <origin xyz="0.0488 0.0102 0" rpy="0 0 3.14159" />
-      <geometry><mesh filename="file:///home/mos24/ros2_ws/src/WALLED/meshes/left_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
+      <geometry><mesh filename="package://WALLED/meshes/left_claw_r.STL" scale="0.001 0.001 0.001" /></geometry>
     </collision>
     <xacro:dummy_inertia m="0.02"/>
   </link>
