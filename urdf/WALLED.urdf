@@ -60,7 +60,7 @@
             <geometry><cylinder radius="0.125" length="0.1"/></geometry>
             <origin xyz="0 0 0.05" rpy="0 0 0"/>
         </collision>
-        <xacro:cylinder_inertia m="3.0" r="0.125" h="0.1"/>
+        <xacro:cylinder_inertia m="15.0" r="0.125" h="0.1"/>
     </link>
 
     <!-- ========================================== -->

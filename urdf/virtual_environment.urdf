@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot name="virtual_targets">
+  <gazebo>
+    <static>true</static>
+  </gazebo>
+
+  <link name="base_link">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- TARGET 1: Optimal (Green) - In front of left arm (-Y) -->
+  <link name="target_1">
+    <visual>
+      <geometry><sphere radius="0.02"/></geometry>
+      <material name="green"><color rgba="0 1 0 0.8"/></material>
+    </visual>
+  </link>
+  <joint name="j_target_1" type="fixed">
+    <parent link="base_link"/>
+    <child link="target_1"/>
+    <origin xyz="0.20 -0.20 0.25" rpy="0 0 0"/>
+  </joint>
+
+  <!-- TARGET 2: Obstructed (Blue) - Further down -Y -->
+  <link name="target_2">
+    <visual>
+      <geometry><sphere radius="0.02"/></geometry>
+      <material name="blue"><color rgba="0 0 1 0.8"/></material>
+    </visual>
+  </link>
+  <joint name="j_target_2" type="fixed">
+    <parent link="base_link"/>
+    <child link="target_2"/>
+    <origin xyz="0.15 -0.50 0.25" rpy="0 0 0"/>
+  </joint>
+
+  <!-- OBSTACLES for Target 2 (Black) - Trap Gate at -Y -->
+  <link name="obs_1">
+    <visual>
+      <geometry><box size="0.04 0.04 0.04"/></geometry>
+      <material name="black"><color rgba="0 0 0 0.8"/></material>
+    </visual>
+  </link>
+  <joint name="j_obs_1" type="fixed">
+    <parent link="base_link"/>
+    <child link="obs_1"/>
+    <origin xyz="0.23 -0.40 0.25" rpy="0 0 0"/>
+  </joint>
+
+  <link name="obs_2">
+    <visual>
+      <geometry><box size="0.04 0.04 0.04"/></geometry>
+      <material name="black"><color rgba="0 0 0 0.8"/></material>
+    </visual>
+  </link>
+  <joint name="j_obs_2" type="fixed">
+    <parent link="base_link"/>
+    <child link="obs_2"/>
+    <origin xyz="0.07 -0.40 0.25" rpy="0 0 0"/>
+  </joint>
+
+  <!-- TARGET 3: Deep Space (Red) -->
+  <link name="target_3">
+    <visual>
+      <geometry><sphere radius="0.02"/></geometry>
+      <material name="red"><color rgba="1 0 0 0.8"/></material>
+    </visual>
+  </link>
+  <joint name="j_target_3" type="fixed">
+    <parent link="base_link"/>
+    <child link="target_3"/>
+    <origin xyz="0.15 -1.0 0.50" rpy="0 0 0"/>
+  </joint>
+</robot>

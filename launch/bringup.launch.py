@@ -13,6 +13,9 @@ def generate_launch_description():
     urdf_path = os.path.join(pkg_share, 'urdf', 'WALLED.urdf')
     compiled_urdf_path = '/tmp/WALLED_compiled.urdf'
 
+    # Relative path for the virtual environment
+    virtual_env_path = os.path.join(pkg_share, 'urdf', 'virtual_environment.urdf')
+
     # Auto-compile xacro
     os.system(f'xacro {urdf_path} > {compiled_urdf_path}')
 
@@ -47,6 +50,15 @@ def generate_launch_description():
             package='ros_gz_sim',
             executable='create',
             arguments=['-topic', 'robot_description', '-name', 'walled_bot'],
+            output='screen'
+        ),
+
+        # --- VIRTUAL TARGETS SPAWNER ---
+        # Spawn the virtual environment directly from the relative file path
+        Node(
+            package='ros_gz_sim',
+            executable='create',
+            arguments=['-file', virtual_env_path, '-name', 'virtual_targets'],
             output='screen'
         ),
 

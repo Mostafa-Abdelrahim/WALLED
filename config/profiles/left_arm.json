@@ -1,7 +1,7 @@
 {
   "robot_name": "left_arm",
   "meta": {
-    "generated_at": "2026-08-14T09:39:16.375949+00:00",
+    "generated_at": "2026-12-09T09:26:14.666695+00:00",
     "source_directory": "/home/zee/WALLED/urdf/left_arm.urdf"
   },
   "kinematic_tree": {

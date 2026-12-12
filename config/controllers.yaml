@@ -21,7 +21,6 @@ left_arm_controller:
       - left_joint_3
       - left_joint_4
       - left_joint_6
-    interface_name: position
     command_interfaces:
       - position
     state_interfaces:
@@ -36,7 +35,6 @@ right_arm_controller:
       - right_joint_3
       - right_joint_4
       - right_joint_6
-    interface_name: position
     command_interfaces:
       - position
     state_interfaces:
